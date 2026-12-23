@@ -148,7 +148,7 @@ document.addEventListener('click', e => {
 
 /* ===== Back-to-top button on equipment pages (shown on phones) ===== */
 (function () {
-  if (!document.querySelector('.compartment-nav')) return;
+  if (!document.querySelector('.compartment-nav, .docs')) return;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'to-top';

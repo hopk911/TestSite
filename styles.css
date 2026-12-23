@@ -563,12 +563,12 @@ button, a { touch-action:manipulation; }
 .cn-row a.active { text-decoration:none; }
 
 /* ========== Checks and chores ========== */
-#modal-checks-chores { border:0; padding:0; background:var(--bg); color:var(--ink); width:min(1100px,96vw); max-height:92vh; border-radius:10px; overflow:auto; }
-#modal-checks-chores::backdrop { background:rgba(0,0,0,.7); }
-#modal-checks-chores .modal__dialog, #modal-checks-chores .modal__body { display:block; width:auto; height:auto; max-height:none; margin:0; padding:0; overflow:visible; background:none; box-shadow:none; border-radius:0; }
-#modal-checks-chores .modal__bar { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--ink); color:#fff; border-bottom:5px solid var(--red); }
-#modal-checks-chores .modal__title { font-size:1.2rem; font-weight:800; }
-#modal-checks-chores .modal__close { min-height:40px; padding:0 14px; border:0; border-radius:6px; background:var(--red); color:#fff; font-weight:700; cursor:pointer; }
+:is(#modal-checks-chores,#modal-phone-tree) { border:0; padding:0; background:var(--bg); color:var(--ink); width:min(1100px,96vw); max-height:92vh; border-radius:10px; overflow:auto; }
+:is(#modal-checks-chores,#modal-phone-tree)::backdrop { background:rgba(0,0,0,.7); }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__dialog, :is(#modal-checks-chores,#modal-phone-tree) .modal__body { display:block; width:auto; height:auto; max-height:none; margin:0; padding:0; overflow:visible; background:none; box-shadow:none; border-radius:0; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__bar { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--ink); color:#fff; border-bottom:5px solid var(--red); }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__title { font-size:1.2rem; font-weight:800; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__close { min-height:40px; padding:0 14px; border:0; border-radius:6px; background:var(--red); color:#fff; font-weight:700; cursor:pointer; }
 .chores-doc { padding:12px; }
 .chores-note { margin:0 0 12px; padding:10px; text-align:center; font-weight:800; background:#ffd54a; color:#17191d; border-radius:6px; }
 .week { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
@@ -581,10 +581,10 @@ button, a { touch-action:manipulation; }
 .day.today { border:3px solid var(--red); }
 .day.today h3 { background:var(--red); }
 .day.today h3::after { content:"Today"; float:right; }
-#modal-checks-chores[open] { display:block !important; margin:auto; }
-#modal-checks-chores .modal__dialog { display:block !important; margin:0 !important; max-height:none !important; overflow:visible !important; }
-#modal-checks-chores .modal__body { overflow:visible !important; }
-#modal-checks-chores .modal__dialog { width:100% !important; max-width:none !important; }
+:is(#modal-checks-chores,#modal-phone-tree)[open] { display:block !important; margin:auto; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__dialog { display:block !important; margin:0 !important; max-height:none !important; overflow:visible !important; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__body { overflow:visible !important; }
+:is(#modal-checks-chores,#modal-phone-tree) .modal__dialog { width:100% !important; max-width:none !important; }
 
 /* ========== Equipment pages on phones: smaller photos, bar scrolls away ========== */
 .to-top { display:none; }
@@ -649,3 +649,13 @@ button, a { touch-action:manipulation; }
 .doc-none { font-size:.75rem; }
 .doc-folder { display:block; padding:10px 14px; font-weight:700; color:var(--red); }
 @media (max-width:600px) { .doc-jump { grid-template-columns:repeat(4,1fr); } .doc-code { flex-basis:68px; } }
+body:has(.docs) .to-top.show { display:block; position:fixed; z-index:20; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); min-height:48px; padding:0 18px; border:0; border-radius:24px; background:var(--red); color:#fff; font:700 1rem system-ui,sans-serif; box-shadow:0 3px 10px rgba(0,0,0,.35); cursor:pointer; }
+body:has(.docs) .site-footer { padding-bottom:72px; }
+
+/* ========== Phone tree ========== */
+.phone-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; align-items:start; }
+.phone-grid li { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:30px; }
+.phone-grid b { font-size:1.2rem; font-variant-numeric:tabular-nums; }
+.phone-grid em { color:#666; font-size:.85rem; }
+.phone-grid a { color:var(--ink); font-weight:600; overflow-wrap:anywhere; }
+.phone-grid ul { padding-top:4px; }
