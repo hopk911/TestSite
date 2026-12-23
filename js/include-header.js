@@ -144,3 +144,17 @@ document.addEventListener('click', e => {
     if (today) today.scrollIntoView({ block: 'nearest' });
   });
 });
+
+
+/* ===== Back-to-top button on equipment pages (shown on phones) ===== */
+(function () {
+  if (!document.querySelector('.compartment-nav')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.textContent = '↑ Top';
+  btn.setAttribute('aria-label', 'Back to top of page');
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.append(btn);
+  window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300), { passive: true });
+})();
