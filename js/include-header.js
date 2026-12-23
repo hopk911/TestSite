@@ -148,7 +148,7 @@ document.addEventListener('click', e => {
 
 /* ===== Back-to-top button on equipment pages (shown on phones) ===== */
 (function () {
-  if (!document.querySelector('.compartment-nav, .docs')) return;
+  // runs on every page; hidden on computers except where styles.css says otherwise
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'to-top';
@@ -188,3 +188,21 @@ if (document.querySelector('.back-btn')) {
     if (a.textContent.trim() === '← Back') a.parentElement.remove();
   });
 }
+
+
+/* ===== Top button inside the Phone Tree and Checks popups (phones) ===== */
+document.querySelectorAll('#modal-phone-tree, #modal-checks-chores').forEach(dialog => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.textContent = '↑ Top';
+  btn.addEventListener('click', () => dialog.scrollTo({ top: 0, behavior: 'smooth' }));
+  dialog.append(btn);
+  dialog.addEventListener('scroll', () => btn.classList.toggle('show', dialog.scrollTop > 200), { passive: true });
+});
+
+/* ===== Mark hose and specification pages so styles.css can lay them out ===== */
+(function () {
+  const match = location.pathname.match(/-(hose|specifications)(\.html)?$/);
+  if (match) document.body.classList.add('page-' + match[1]);
+})();

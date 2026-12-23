@@ -679,3 +679,25 @@ body:has(.docs) .site-footer { padding-bottom:72px; }
   .comp-layout .info-table .img-cell, .comp-layout .info-table td:last-child:not(:first-child) { width:96px; }
   .comp-layout .info-table img { max-width:100%; object-fit:contain; }
 }
+
+/* ========== Specification and hose pages: cards ========== */
+.page-specifications main, .page-hose main { max-width:900px; }
+.page-specifications .info-table, .page-specifications .info-table tbody, .page-hose .info-table, .page-hose .info-table tbody { display:block; width:100%; background:none; border:0; box-shadow:none; }
+
+.page-specifications .info-table tbody { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:24px; }
+.page-specifications .info-table tr { display:flex; flex-direction:column; gap:4px; padding:12px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--red); border-radius:8px; }
+.page-specifications .info-table td { display:block; width:auto; padding:0; border:0; text-align:left; font-size:1.15rem; font-weight:800; line-height:1.25; }
+.page-specifications .info-table td:first-child, .page-specifications .info-table td:first-child strong { font-size:.8rem; font-weight:600; color:#5b616b; }
+
+.page-hose .info-table thead { display:none; }
+.page-hose .info-table tbody { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; margin-bottom:24px; }
+.page-hose .info-table tr { display:grid; grid-template-columns:repeat(3,1fr); align-content:start; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.page-hose .info-table td { display:block; width:auto; padding:10px 6px; border:0; text-align:center; font-size:1.15rem; font-weight:800; }
+.page-hose .info-table td::before { display:block; font-size:.72rem; font-weight:600; color:#5b616b; }
+.page-hose .info-table td:nth-child(1) { grid-column:1 / -1; order:-2; text-align:left; padding:10px 12px; background:var(--ink); color:#fff; font-size:1.05rem; }
+.page-hose .info-table td:nth-child(2)::before { content:"Size"; }
+.page-hose .info-table td:nth-child(3)::before { content:"Length"; }
+.page-hose .info-table td:nth-child(5)::before { content:"Flow"; }
+.page-hose .info-table td:nth-child(4) { grid-column:1 / -1; order:1; border-top:1px solid var(--line); text-align:left; padding:10px 12px; font-size:.95rem; font-weight:600; }
+.page-hose .info-table td:nth-child(4)::before { content:"Nozzle"; }
+.page-specifications .info-table td, .page-specifications .info-table td strong, .page-hose .info-table td:not(:first-child) { background:none !important; }
