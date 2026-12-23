@@ -527,3 +527,37 @@ a:focus-visible, button:focus-visible { outline:3px solid #f2b705; outline-offse
 #imgModal #caption { color:#fff; font-weight:600; text-align:center; }
 .comp-photo img { cursor:zoom-in; }
 #imgModal .close { color:#fff; font-size:2rem; align-self:flex-end; line-height:1; }
+
+/* ========== iPhone and other small screens ========== */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+button, a { touch-action:manipulation; }
+@media (max-width:600px) {
+  body > main, .container { width:auto; margin-left:0; margin-right:0; padding-left:12px; padding-right:12px; }
+  .site-header .container { width:100%; }
+  .section-title, .page-title { font-size:1.35rem; margin:14px 0 10px; }
+
+  /* Tables fit the screen */
+  .info-table { table-layout:auto; }
+  .info-table td, .info-table th { padding:6px 4px; font-size:.82rem; overflow-wrap:anywhere; }
+  .img-cell { width:92px; }
+  .img-cell img { width:84px; height:64px; }
+
+  /* Shorter compartment bar */
+  .compartment-nav { padding:6px 0; }
+  .cn-tabs { grid-auto-flow:column; grid-template-columns:none; }
+  .cn-tabs button { font-size:.78rem; line-height:1.15; padding:4px 2px; }
+  .cn-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:6px; }
+  .cn-row[hidden] { display:none; }
+  .cn-row a { min-width:0; padding:0 4px; font-size:.9rem; text-align:center; line-height:1.15; }
+
+  /* Map search: 16px text stops the iPhone zooming in when you tap a box */
+  input, select, textarea { font-size:16px !important; }
+  .map-search { display:flex !important; flex-wrap:wrap; gap:8px; width:100%; }
+  .map-search input { min-width:0; flex:1 1 40%; }
+  .map-search #mapSearchStreet { flex-basis:100%; }
+  .map-search button { min-height:44px; }
+}
+
+.info-table th { overflow-wrap:normal; }
+@media (max-width:600px) { .info-table th { font-size:.74rem; padding-left:2px; padding-right:2px; } }
+.cn-row a.active { text-decoration:none; }
