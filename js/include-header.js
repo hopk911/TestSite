@@ -180,3 +180,11 @@ window.addEventListener('load', () => {
   back.textContent = '← Back';
   header.after(back);
 })();
+
+
+/* ===== Remove the older Back links, now replaced by the Back button ===== */
+if (document.querySelector('.back-btn')) {
+  document.querySelectorAll('main p > a:only-child').forEach(a => {
+    if (a.textContent.trim() === '← Back') a.parentElement.remove();
+  });
+}
