@@ -121,3 +121,14 @@
   if (document.readyState === 'complete') build();
   else window.addEventListener('load', build);
 })();
+
+
+/* ===== Image popup: tap anywhere or press Escape to close ===== */
+(function () {
+  const close = () => {
+    const modal = document.getElementById('imgModal');
+    if (modal) modal.style.display = 'none';
+  };
+  document.addEventListener('click', e => { if (e.target.closest('#imgModal')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
