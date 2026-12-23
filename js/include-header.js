@@ -61,3 +61,63 @@
   // expose (optional)
   window.__includeHeader = { loadHeaderInto, bindHamburger };
 })();
+
+/* ===== Compartment bar on equipment pages ===== */
+(function () {
+  function build() {
+    const nav = document.querySelector('.compartment-nav');
+    if (!nav) return;
+    const exists = a => document.getElementById(a.dataset.target); // skip links with no section
+    const groups = Array.from(nav.querySelectorAll('.comp-dropdown'), d => ({
+      name: d.querySelector('.comp-btn').textContent.replace('▾', '').trim(),
+      links: Array.from(d.querySelectorAll('a[data-target]')).filter(exists)
+    }));
+    const all = Array.from(nav.querySelectorAll('a[data-target]'));
+    const pick = ids => all.filter(a => ids.includes(a.dataset.target) && exists(a));
+    groups.push({ name: 'Front and rear', links: pick(['Front', 'Rear', 'RearHose', 'RearLadder']) });
+    groups.push({ name: 'Cab and top', links: pick(['Cab', 'Top']) });
+
+    const tabs = document.createElement('div');
+    tabs.className = 'cn-tabs';
+    const rows = [];
+    const show = i => {
+      rows.forEach((r, n) => { r.hidden = n !== i; });
+      Array.from(tabs.children).forEach((t, n) => t.setAttribute('aria-pressed', n === i));
+    };
+    const choose = (link, i) => { show(i); link.click(); };
+
+    groups.filter(g => g.links.length).forEach((g, i) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.textContent = g.name;
+      tab.addEventListener('click', () => choose(g.links[0], i));
+      tabs.append(tab);
+      const row = document.createElement('div');
+      row.className = 'cn-row';
+      row.append(...g.links);
+      rows.push(row);
+    });
+    nav.replaceChildren(tabs, ...rows);
+
+    nav.addEventListener('click', e => {
+      const link = e.target.closest('a[data-target]');
+      if (!link) return;
+      history.replaceState(null, '', '#' + link.dataset.target);
+      const frame = document.getElementById('compartment-frame');
+      setTimeout(() => {
+        if (frame.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) {
+          window.scrollBy(0, frame.getBoundingClientRect().top - nav.offsetHeight - 8);
+        }
+      });
+    });
+
+    // Open the compartment named in the address, otherwise the first one
+    let start = 0;
+    const wanted = rows.findIndex(r => r.querySelector('[data-target="' + CSS.escape(location.hash.slice(1)) + '"]'));
+    if (wanted >= 0) start = wanted;
+    const link = rows[start] && (rows[start].querySelector('[data-target="' + CSS.escape(location.hash.slice(1)) + '"]') || rows[start].firstElementChild);
+    if (link) choose(link, start);
+  }
+  if (document.readyState === 'complete') build();
+  else window.addEventListener('load', build);
+})();

@@ -507,3 +507,15 @@ a:focus-visible, button:focus-visible { outline:3px solid #f2b705; outline-offse
 }
 .home-heading { font-size:1.2rem; margin:24px 0 12px; }
 .site-footer { background:var(--ink); }
+
+/* ========== Compartment bar ========== */
+.compartment-nav { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; margin:0; border-bottom:1px solid var(--line); }
+.cn-tabs { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:var(--ink); padding:4px; border-radius:8px; }
+.cn-tabs button { border:0; border-radius:5px; background:none; color:#fff; font:600 .95rem system-ui,sans-serif; min-height:44px; cursor:pointer; }
+.cn-tabs button[aria-pressed="true"] { background:var(--red); }
+.cn-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px; }
+.cn-row[hidden] { display:none; }
+.cn-row a { min-width:64px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:0 14px; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--ink); font-weight:700; text-decoration:none; }
+.cn-row a.active { background:var(--ink); border-color:var(--ink); color:#fff; }
+@media (max-width:560px) { .cn-tabs { grid-auto-flow:row; grid-template-columns:1fr 1fr; } }
+.compartment-nav + .section-divider { display:none; }
