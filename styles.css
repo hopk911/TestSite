@@ -628,3 +628,24 @@ button, a { touch-action:manipulation; }
 .see-all { margin:-14px 0 24px; text-align:right; }
 .see-all a { display:inline-block; padding:10px 0; color:var(--red); font-weight:700; }
 @media (min-width:900px) { .home .town-grid.response-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; } .home .response-grid .town-card__label { font-size:.92rem; padding:10px 4px; } }
+
+/* ========== SOPs and SOGs ========== */
+.docs { max-width:820px; }
+#doc-search { width:100%; box-sizing:border-box; min-height:48px; padding:0 14px; font-size:16px; border:2px solid var(--ink); border-radius:8px; }
+.doc-jump { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin:10px 0 16px; }
+.doc-jump a { padding:10px 0; text-align:center; background:var(--ink); color:#fff; border-radius:6px; font-weight:700; text-decoration:none; }
+.doc-section { margin-bottom:10px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.doc-section summary { padding:14px; font-weight:800; font-size:1.05rem; cursor:pointer; border-left:6px solid var(--red); }
+.doc-section[open] summary { background:var(--ink); color:#fff; }
+.doc-num { color:var(--red); margin-right:6px; }
+.doc-section[open] .doc-num { color:#fff; }
+.doc-section ul { list-style:none; margin:0; padding:0; }
+.doc-section li > a, .doc-section li > div { display:flex; align-items:center; gap:10px; min-height:48px; padding:6px 14px; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.doc-section li > a:hover { background:var(--bg); }
+.doc-code { flex:0 0 108px; font-size:.78rem; font-weight:800; color:var(--red); }
+.doc-title { flex:1; }
+.doc-go { font-size:1.4rem; color:var(--red); }
+.doc-section li > div { color:#6b7078; }
+.doc-none { font-size:.75rem; }
+.doc-folder { display:block; padding:10px 14px; font-weight:700; color:var(--red); }
+@media (max-width:600px) { .doc-jump { grid-template-columns:repeat(4,1fr); } .doc-code { flex-basis:68px; } }
