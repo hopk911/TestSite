@@ -74,8 +74,8 @@
     }));
     const all = Array.from(nav.querySelectorAll('a[data-target]'));
     const pick = ids => all.filter(a => ids.includes(a.dataset.target) && exists(a));
-    groups.push({ name: 'Front and rear', links: pick(['Front', 'Rear', 'RearHose', 'RearLadder']) });
-    groups.push({ name: 'Cab and top', links: pick(['Cab', 'Top']) });
+    groups.push({ name: 'Front & Rear', links: pick(['Front', 'Rear', 'RearHose', 'RearLadder']) });
+    groups.push({ name: 'Cab & Top', links: pick(['Cab', 'Top']) });
 
     const tabs = document.createElement('div');
     tabs.className = 'cn-tabs';
