@@ -132,3 +132,15 @@
   document.addEventListener('click', e => { if (e.target.closest('#imgModal')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
+
+
+/* ===== Checks and chores: highlight today and jump to it ===== */
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-modal="#modal-checks-chores"]')) return;
+  const day = String(new Date().getDay());
+  setTimeout(() => {
+    document.querySelectorAll('.week .day').forEach(d => d.classList.toggle('today', d.dataset.day === day));
+    const today = document.querySelector('.week .today');
+    if (today) today.scrollIntoView({ block: 'nearest' });
+  });
+});
