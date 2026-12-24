@@ -709,3 +709,7 @@ body:has(.docs) .site-footer { padding-bottom:72px; }
 /* ========== Top button on every screen size ========== */
 .to-top.show { display:block; position:fixed; z-index:20; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); min-height:48px; padding:0 18px; border:0; border-radius:24px; background:var(--red); color:#fff; font:700 1rem system-ui,sans-serif; box-shadow:0 3px 10px rgba(0,0,0,.35); cursor:pointer; }
 .site-footer { padding-bottom:72px; }
+
+/* ========== Popup description always visible ========== */
+#modalImage { max-height:calc(100% - 90px); flex:0 1 auto; }
+#imgModal #caption { flex:none; max-width:100%; }
