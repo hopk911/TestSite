@@ -19,10 +19,13 @@
 		<link rel="stylesheet" href="styles.css" type="text/css" />
 		<link rel="stylesheet" href="grid.css" type="text/css" />
 		<link rel="stylesheet" href="mobile.css" type="text/css" />
+		<link rel="stylesheet" href="search.css" type="text/css" />
 	</head>
 <body>
 <div id="header-placeholder" data-src="/HopkintonFD/partials/header.html"></div>
 <main class="container home">
+    <input id="site-search" type="search" placeholder="Search equipment, SOPs and pages" aria-label="Search the site" autocomplete="off">
+    <div id="search-results" aria-live="polite"></div>
     <h2 class="home-heading">Emergency Response</h2>
     <div class="town-grid response-grid">
       <a class="town-card" href="apparatus.html"><div class="town-card__media"><img src="images/apparatus.jpg" alt=""></div><div class="town-card__label">Apparatus</div></a>
@@ -59,5 +62,6 @@
 		</footer>
 
 		<script src="js/include-header.js"></script>
+		<script src="js/site-search.js"></script>
 	</body>
 </html>
