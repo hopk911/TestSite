@@ -67,6 +67,7 @@
   function build() {
     const nav = document.querySelector('.compartment-nav');
     if (!nav) return;
+    let opening = false;
     const exists = a => document.getElementById(a.dataset.target); // skip links with no section
     const groups = Array.from(nav.querySelectorAll('.comp-dropdown'), d => ({
       name: d.querySelector('.comp-btn').textContent.replace('▾', '').trim(),
@@ -102,13 +103,8 @@
     nav.addEventListener('click', e => {
       const link = e.target.closest('a[data-target]');
       if (!link) return;
-      history.replaceState(null, '', '#' + link.dataset.target);
-      const frame = document.getElementById('compartment-frame');
-      setTimeout(() => {
-        if (frame.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) {
-          window.scrollBy(0, frame.getBoundingClientRect().top - nav.offsetHeight - 8);
-        }
-      });
+      // Not on the automatic first open: adding #name while loading makes the page jump down to it
+      if (!opening) history.replaceState(null, '', '#' + link.dataset.target);
     });
 
     // Open the compartment named in the address, otherwise the first one
@@ -116,7 +112,7 @@
     const wanted = rows.findIndex(r => r.querySelector('[data-target="' + CSS.escape(location.hash.slice(1)) + '"]'));
     if (wanted >= 0) start = wanted;
     const link = rows[start] && (rows[start].querySelector('[data-target="' + CSS.escape(location.hash.slice(1)) + '"]') || rows[start].firstElementChild);
-    if (link) choose(link, start);
+    if (link) { opening = true; choose(link, start); opening = false; }
   }
   // Build as soon as the page is parsed, without waiting for the photos
   const start = () => {

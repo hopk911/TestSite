@@ -1100,7 +1100,7 @@
 						else { sec.setAttribute('hidden',''); }
 					});
 					links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
-					document.getElementById('compartment-frame').scrollIntoView({behavior:'smooth', block:'start'});
+					
 				}
 				links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); showSection(a.dataset.target); }));
 				if(links.length && sections.length){ showSection(links[0].dataset.target); }
